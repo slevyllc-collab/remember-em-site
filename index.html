@@ -82,35 +82,11 @@ h1 span { display: block; }
 .lede { max-width: 34em; color: var(--ivory); }
 
 /* ---------- Form ---------- */
-.join { margin-top: 26px; max-width: 460px; }
-.join label { display: block; font-size: 14px; color: var(--soft); }
-.join input {
-  display: block; width: 100%; height: 48px; padding: 0;
-  background: transparent; border: 0; border-bottom: 1px solid var(--soft); border-radius: 0;
-  font: 400 27px/1.2 var(--serif); letter-spacing: -.005em;
-  transition: border-color .2s;
-}
-.join input::placeholder { color: #998b7a; opacity: 1; }
-.join input:hover { border-color: var(--ivory); }
-.join input:focus { outline: 0; border-color: var(--cornflower); box-shadow: 0 1px 0 var(--cornflower); }
-.join input[aria-invalid="true"] { border-color: var(--scarlet-text); box-shadow: 0 1px 0 var(--scarlet-text); }
-.join input:-webkit-autofill { -webkit-text-fill-color: var(--ivory); box-shadow: inset 0 0 0 60px var(--black); }
-.join button {
-  display: block; width: 100%; height: 54px; margin-top: 16px; padding: 0 26px;
-  background: var(--champagne); color: var(--black); border: 0; border-radius: 2px;
-  font-weight: 500; font-size: 17px; white-space: nowrap;
-  transition: background-color .2s;
-}
-.join button:hover { background: var(--ivory); }
-.join button:active { background: #d9bf8d; }
-.join button[aria-disabled="true"] { background: #a8987b; cursor: progress; }
+.join { margin-top: 26px; max-width: 460px; min-height: 119px; }
+.join > div, .join iframe { display: block; width: 100%; max-width: 100%; }
 .join .msg { font-size: 15px; line-height: 1.45; }
 .join .msg:not(:empty) { margin-top: 12px; }
-.join .msg.bad { color: var(--scarlet-text); }
 .join .msg.told { color: var(--ivory); }
-.join .msg.good { color: var(--champagne); font: 400 25px/1.2 var(--serif); }
-.join .msg:focus { outline: 0; }
-.join.done label, .join.done input, .join.done button { display: none; }
 
 /* ---------- The stage: what you say, and where it lands ---------- */
 .stage { position: relative; margin-top: 44px; }
@@ -129,7 +105,7 @@ h1 span { display: block; }
 .steps li:nth-child(1) { --c: var(--scarlet); }
 .steps li:nth-child(2) { --c: var(--champagne); }
 .steps li:nth-child(3) { --c: var(--cornflower); }
-html:not(.js) .steps, html:not(.js) .join label, html:not(.js) .join input, html:not(.js) .join button, html:not(.js) .ask .do { display: none; }
+html:not(.js) .steps, html:not(.js) .ask .do { display: none; }
 
 .air { display: grid; margin-top: 18px; }
 .air > div { grid-area: 1 / 1; }
@@ -287,7 +263,7 @@ html:not(.js) .steps, html:not(.js) .join label, html:not(.js) .join input, html
   body { font-size: 18px; }
   .top { padding-top: 26px; }
   .name { font-size: 29px; }
-  .top p:last-child, .foot, .when, .join label, .steps button { font-size: 15px; }
+  .top p:last-child, .foot, .when, .steps button { font-size: 15px; }
 
   h1 { font-size: min(calc((100vw - 96px) * .1034), 145px); line-height: .9; margin-block: 28px 38px; }
   .hero-grid { display: grid; grid-template-columns: minmax(290px, 356px) minmax(0, 1fr); column-gap: clamp(40px, 4.6vw, 68px); }
@@ -369,13 +345,10 @@ html:not(.js) .steps, html:not(.js) .join label, html:not(.js) .join input, html
   <div class="hero-grid">
     <div class="intro">
       <p class="lede">Right after you see someone, say who they are and what you talked about. Remember&nbsp;Em keeps it for you. <span class="hold">Next time, just ask.</span></p>
-      <form class="join" method="post" data-source="hero" novalidate>
-        <label for="email-hero">Your email</label>
-        <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" aria-describedby="msg-hero" required>
-        <button type="submit">Join the early list</button>
-        <p class="msg" id="msg-hero" role="status"></p>
+      <section class="join" aria-label="Join the early list" data-source="hero">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="13e5260e-8699-44c1-9f77-23a029f2abeb"></script>
         <noscript><p class="msg told">Joining the list needs JavaScript. Please turn it on and reload the page.</p></noscript>
-      </form>
+      </section>
     </div>
 
     <div class="stage" data-scene="2" role="group" aria-label="An example of how it works">
@@ -507,13 +480,10 @@ html:not(.js) .steps, html:not(.js) .join label, html:not(.js) .join input, html
         <p>Remember&nbsp;Em is a personal relationship manager, which is a stiff name for a good memory. It&rsquo;s for the people in your life, including the ones you only see for a minute. It isn&rsquo;t a sales tool.</p>
         <p>It isn&rsquo;t out yet. An early iPhone version is being built now, and a small group will try it first. Leave your email and we&rsquo;ll write when there&rsquo;s a version to try.</p>
       </div>
-      <form class="join" method="post" data-source="closing" novalidate>
-        <label for="email-closing">Your email</label>
-        <input id="email-closing" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" aria-describedby="msg-closing" required>
-        <button type="submit">Join the early list</button>
-        <p class="msg" id="msg-closing" role="status"></p>
+      <section class="join" aria-label="Join the early list" data-source="closing">
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="13e5260e-8699-44c1-9f77-23a029f2abeb"></script>
         <noscript><p class="msg told">Joining the list needs JavaScript. Please turn it on and reload the page.</p></noscript>
-      </form>
+      </section>
     </div>
     <footer class="foot">
       <p class="name">Remember Em</p>
@@ -525,14 +495,7 @@ html:not(.js) .steps, html:not(.js) .join label, html:not(.js) .join input, html
 </main>
 
 <script>
-/*
-  Where sign-ups go. Leave empty until there is somewhere to send them.
-  While it is empty, the form tells people sign-ups are not open yet.
-  When it is set, the form sends a POST with JSON:
-  { email, source, utm_source, utm_medium, utm_campaign }
-*/
-const FORM_ENDPOINT = "";
-
+/* Sign-ups are handled by the beehiiv form embedded in each .join block. */
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -540,74 +503,6 @@ const FORM_ENDPOINT = "";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-
-  /* ---------- Sign-up form ---------- */
-  const params = new URLSearchParams(location.search);
-  const utm = (key) => (params.get(key) || "").slice(0, 200);
-  const looksRight = (v) => v.length <= 254 && /^[^\s@,;<>()"]+@[^\s@.,;<>()"]+(\.[^\s@.,;<>()"]+)*\.[^\s@.,;<>()"\d]{2,}$/.test(v);
-
-  $$("form.join").forEach((form) => {
-    const input = $("input", form), button = $("button", form), msg = $(".msg", form);
-    const label = button.textContent;
-    let busy = false;
-
-    const say = (kind, text) => { msg.className = "msg " + kind; msg.textContent = text; };
-    const refuse = (text) => { input.setAttribute("aria-invalid", "true"); say("bad", text); input.focus(); };
-
-    input.addEventListener("input", () => {
-      if (busy) return;
-      input.removeAttribute("aria-invalid");
-      say("", "");
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (busy) return;
-      const email = input.value.trim();
-      if (!email) return refuse("Enter your email address.");
-      if (!looksRight(email)) return refuse("That address doesn\u2019t look complete. It should look like name@example.com.");
-      input.removeAttribute("aria-invalid");
-
-      if (!FORM_ENDPOINT) {
-        return say("told", "Sign-ups aren\u2019t open yet, so your email wasn\u2019t sent or saved. Please come back soon.");
-      }
-
-      busy = true;
-      button.setAttribute("aria-disabled", "true");
-      button.textContent = "Sending";
-      say("", "");
-      const stop = new AbortController();
-      const timer = setTimeout(() => stop.abort(), 15000);
-      try {
-        const reply = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            email,
-            source: form.dataset.source,
-            utm_source: utm("utm_source"),
-            utm_medium: utm("utm_medium"),
-            utm_campaign: utm("utm_campaign")
-          }),
-          signal: stop.signal
-        });
-        if (!reply.ok) throw "refused";
-        form.classList.add("done");
-        say("good", "You\u2019re on the early list. We\u2019ll write when there\u2019s a version to try.");
-        msg.tabIndex = -1;
-        msg.focus();
-      } catch (why) {
-        say("bad", why === "refused"
-          ? "That didn\u2019t go through. The problem is on our side. Please try again in a few minutes."
-          : "That didn\u2019t go through. Check your connection and try again.");
-      } finally {
-        clearTimeout(timer);
-        busy = false;
-        button.removeAttribute("aria-disabled");
-        button.textContent = label;
-      }
-    });
-  });
 
   /* ---------- Words, one at a time ---------- */
   const split = (el) => {
@@ -784,5 +679,6 @@ const FORM_ENDPOINT = "";
   });
 })();
 </script>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>
