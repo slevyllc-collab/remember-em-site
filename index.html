@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Remember Em: be the friend who remembers</title>
-<meta name="description" content="Right after you see someone, say who they are and what you talked about. Remember Em keeps it, so you can ask later. An iPhone app in the making.">
+<meta name="description" content="Remember Em is your personal relationship manager: an AI agent for the people in your life. Right after you see someone, say who they are and what you talked about, and ask later. An iPhone app in the making.">
 <link rel="canonical" href="https://remember-em.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remember-em.com/">
 <meta property="og:site_name" content="Remember Em">
 <meta property="og:title" content="Be the friend who remembers">
-<meta property="og:description" content="Say a few words right after you see someone. Next time, just ask. Remember Em is an iPhone app in the making. Join the early list.">
+<meta property="og:description" content="Your personal relationship manager: an AI agent for the people in your life. Say a few words right after you see someone. Next time, just ask. Join the early list.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#17100b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ee3b2b'/%3E%3Cpath d='M8 14v4M12 11v10M16 8v16M20 11v10M24 14v4' stroke='%2317100b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -83,9 +83,17 @@ p { text-wrap: pretty; }
 .top p:last-child { font-size: 14px; color: var(--soft); text-align: right; }
 
 /* ---------- Hero ---------- */
-h1 { font-size: calc((100vw - 40px) * .256); line-height: .84; margin-block: 34px 26px; margin-left: -.03em; }
+h1 { font-size: calc((100vw - 40px) * .256); line-height: .84; margin-block: 34px 20px; margin-left: -.03em; }
 h1 span { display: block; }
+/* what it is, said once, right under the headline */
+.what { font: 400 calc((100vw - 40px) * .076)/1.16 var(--serif); letter-spacing: -.014em; margin-bottom: 18px; }
+.what span { display: block; }
+.what span + span { color: var(--soft); }
 .lede { max-width: 34em; color: var(--ivory); }
+/* on a phone the email box comes before the reason, so the button stays on the first screen */
+.intro { display: flex; flex-direction: column; }
+.intro .join { order: 1; }
+.why { order: 2; margin-top: 14px; max-width: 30em; font-size: 15px; line-height: 1.45; color: var(--soft); }
 
 /* ---------- Form ---------- */
 .join { margin-top: 26px; max-width: 460px; min-height: 119px; }
@@ -245,6 +253,7 @@ html:not(.js) .steps, html:not(.js) .ask .do { display: none; }
   :root { --edge: 36px; }
   h1 { font-size: clamp(100px, 15.4vw, 150px); }
   h1 span { display: inline; }
+  .what { font-size: clamp(30px, 4.3vw, 42px); margin-bottom: 30px; }
   .t[data-from="job"] { white-space: nowrap; }
   .steps { max-width: 460px; }
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) 316px; column-gap: 48px; grid-template-rows: auto 1fr; }
@@ -271,7 +280,11 @@ html:not(.js) .steps, html:not(.js) .ask .do { display: none; }
   .name { font-size: 29px; }
   .top p:last-child, .foot, .when, .steps button { font-size: 15px; }
 
-  h1 { font-size: min(calc((100vw - 96px) * .1034), 145px); line-height: .9; margin-block: 28px 38px; }
+  h1 { font-size: min(calc((100vw - 96px) * .1034), 145px); line-height: .9; margin-block: 28px 24px; }
+  .what { font-size: clamp(32px, 3.1vw, 46px); margin-bottom: 46px; }
+  .what span { display: inline; }
+  .intro .join { order: 0; margin-top: 24px; }
+  .why { order: 0; margin-top: 24px; font-size: 16px; }
   .hero-grid { display: grid; grid-template-columns: minmax(290px, 356px) minmax(0, 1fr); column-gap: clamp(40px, 4.6vw, 68px); }
   .lede { font-size: 19px; }
   .join { margin-top: 38px; }
@@ -348,9 +361,11 @@ html:not(.js) .steps, html:not(.js) .ask .do { display: none; }
 
 <section class="hero wrap" aria-labelledby="h1">
   <h1 id="h1"><span>Be the </span><span>friend who </span><span>remembers.</span></h1>
+  <p class="what"><span>Your personal relationship manager. </span><span>An AI agent for the people in your life.</span></p>
   <div class="hero-grid">
     <div class="intro">
-      <p class="lede">Right after you see someone, say who they are and what you talked about. Remember&nbsp;Em keeps it for you. <span class="hold">Next time, just ask.</span></p>
+      <p class="lede">Right after you see someone, say who they are and what you talked about. Remember&nbsp;Em keeps it. <span class="hold">Next time, just ask.</span></p>
+      <p class="why">It isn&rsquo;t out yet. Leave your email to be among the first to try it on iPhone.</p>
       <section class="join" aria-label="Join the early list" data-source="hero">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="13e5260e-8699-44c1-9f77-23a029f2abeb"></script>
         <noscript><p class="msg told">Joining the list needs JavaScript. Please turn it on and reload the page.</p></noscript>
