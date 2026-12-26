@@ -82,7 +82,7 @@ h1 span { display: block; }
 .lede { max-width: 34em; color: var(--ivory); }
 
 /* ---------- Form ---------- */
-.join { margin-top: 26px; max-width: 460px; }
+.join { margin-top: 26px; max-width: 460px; min-height: 119px; }
 .join > div, .join iframe { display: block; width: 100%; max-width: 100%; }
 .join .msg { font-size: 15px; line-height: 1.45; }
 .join .msg:not(:empty) { margin-top: 12px; }
@@ -345,10 +345,10 @@ html:not(.js) .steps, html:not(.js) .ask .do { display: none; }
   <div class="hero-grid">
     <div class="intro">
       <p class="lede">Right after you see someone, say who they are and what you talked about. Remember&nbsp;Em keeps it for you. <span class="hold">Next time, just ask.</span></p>
-      <div class="join" data-source="hero">
+      <section class="join" aria-label="Join the early list" data-source="hero">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="13e5260e-8699-44c1-9f77-23a029f2abeb"></script>
         <noscript><p class="msg told">Joining the list needs JavaScript. Please turn it on and reload the page.</p></noscript>
-      </div>
+      </section>
     </div>
 
     <div class="stage" data-scene="2" role="group" aria-label="An example of how it works">
@@ -480,10 +480,10 @@ html:not(.js) .steps, html:not(.js) .ask .do { display: none; }
         <p>Remember&nbsp;Em is a personal relationship manager, which is a stiff name for a good memory. It&rsquo;s for the people in your life, including the ones you only see for a minute. It isn&rsquo;t a sales tool.</p>
         <p>It isn&rsquo;t out yet. An early iPhone version is being built now, and a small group will try it first. Leave your email and we&rsquo;ll write when there&rsquo;s a version to try.</p>
       </div>
-      <div class="join" data-source="closing">
+      <section class="join" aria-label="Join the early list" data-source="closing">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="13e5260e-8699-44c1-9f77-23a029f2abeb"></script>
         <noscript><p class="msg told">Joining the list needs JavaScript. Please turn it on and reload the page.</p></noscript>
-      </div>
+      </section>
     </div>
     <footer class="foot">
       <p class="name">Remember Em</p>
